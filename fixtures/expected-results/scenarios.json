@@ -1,0 +1,33 @@
+{
+  "workbook": "inventory-demo.xlsx",
+  "scenarios": [
+    {
+      "id": "baseline",
+      "description": "Use the workbook's initial transactions.",
+      "inputs": {"additional_stock_in": 0, "additional_stock_out": 0},
+      "expected": {
+        "P-100": {"stock_balance": 45, "low_stock": false, "line_total_sum": 437.5},
+        "P-200": {"stock_balance": 20, "low_stock": false, "line_total_sum": 90},
+        "P-300": {"stock_balance": 15, "low_stock": false, "line_total_sum": 66}
+      }
+    },
+    {
+      "id": "reorder-boundary",
+      "description": "Reduce P-200 to exactly its reorder threshold.",
+      "inputs": {"additional_stock_in": 0, "additional_stock_out": 12},
+      "expected": {"P-200": {"stock_balance": 8, "low_stock": true}}
+    },
+    {
+      "id": "restock",
+      "description": "Add 10 units of P-300 stock.",
+      "inputs": {"sku": "P-300", "additional_stock_in": 10, "additional_stock_out": 0},
+      "expected": {"P-300": {"stock_balance": 25, "low_stock": false}}
+    },
+    {
+      "id": "invalid-negative-stock",
+      "description": "Attempt to remove more P-100 stock than is available.",
+      "inputs": {"sku": "P-100", "additional_stock_in": 0, "additional_stock_out": 46},
+      "expected": {"accepted": false, "reason": "negative stock is not permitted"}
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "P-100.stock_balance": {"sheet": "Summary", "cell": "E2", "formula": "=B2+C2-D2", "sources": ["B2", "C2", "D2"]},
+  "P-200.stock_balance": {"sheet": "Summary", "cell": "E3", "formula": "=B3+C3-D3", "sources": ["B3", "C3", "D3"]},
+  "P-300.stock_balance": {"sheet": "Summary", "cell": "E4", "formula": "=B4+C4-D4", "sources": ["B4", "C4", "D4"]},
+  "low_stock": {"sheet": "Summary", "cells": ["G2", "G3", "G4"], "formula_pattern": "=IF(stock_balance<=reorder_level,\"YES\",\"NO\")"},
+  "line_total": {"sheet": "Transactions", "cells": ["G2", "G3", "G4", "G5"], "formula_pattern": "=quantity*unit_price"},
+  "unsupported_formula": {"sheet": "Summary", "cell": "H4", "formula": "=ROUND(AVERAGE(Transactions!F5:F5),2)", "reason": "ROUND is outside the initial supported formula subset"},
+  "transaction_type_validation": {"sheet": "Transactions", "range": "D2:D100", "allowed_values": ["IN", "OUT"]}
+}
