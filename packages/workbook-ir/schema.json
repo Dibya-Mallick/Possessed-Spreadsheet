@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "possessed-spreadsheet/workbook-ir/1.0.0",
+  "title": "Canonical Workbook IR",
+  "type": "object",
+  "required": ["schema_version", "workbook", "formulas", "dependency_edges", "validation_rules", "candidate_entities", "candidate_relationships", "unsupported_features"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "workbook": { "type": "object", "required": ["id", "filename", "file_hash", "sheets"] },
+    "formulas": { "type": "array" },
+    "dependency_edges": { "type": "array" },
+    "validation_rules": { "type": "array" },
+    "candidate_entities": { "type": "array" },
+    "candidate_relationships": { "type": "array" },
+    "unsupported_features": { "type": "array" }
+  }
+}

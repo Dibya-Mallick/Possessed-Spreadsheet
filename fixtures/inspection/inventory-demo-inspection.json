@@ -1,0 +1,281 @@
+{
+  "filename": "inventory-demo.xlsx",
+  "package": {
+    "format": "xlsx",
+    "byte_size": 8096,
+    "file_count": 7
+  },
+  "sheet_count": 3,
+  "sheets": [
+    {
+      "name": "Products",
+      "visibility": "visible",
+      "dimensions": "A1:F4",
+      "row_count": 4,
+      "candidate_table": {
+        "header_row": 1,
+        "columns": [
+          {
+            "cell": "A1",
+            "value": "SKU"
+          },
+          {
+            "cell": "B1",
+            "value": "Product Name"
+          },
+          {
+            "cell": "C1",
+            "value": "Category"
+          },
+          {
+            "cell": "D1",
+            "value": "Unit Price"
+          },
+          {
+            "cell": "E1",
+            "value": "Reorder Level"
+          },
+          {
+            "cell": "F1",
+            "value": "Opening Stock"
+          }
+        ]
+      },
+      "formula_count": 0,
+      "formulas": [],
+      "validations": [],
+      "merged_cell_count": 0,
+      "warnings": []
+    },
+    {
+      "name": "Transactions",
+      "visibility": "visible",
+      "dimensions": "A1:G5",
+      "row_count": 5,
+      "candidate_table": {
+        "header_row": 1,
+        "columns": [
+          {
+            "cell": "A1",
+            "value": "Transaction ID"
+          },
+          {
+            "cell": "B1",
+            "value": "Date"
+          },
+          {
+            "cell": "C1",
+            "value": "SKU"
+          },
+          {
+            "cell": "D1",
+            "value": "Type"
+          },
+          {
+            "cell": "E1",
+            "value": "Quantity"
+          },
+          {
+            "cell": "F1",
+            "value": "Unit Price"
+          },
+          {
+            "cell": "G1",
+            "value": "Line Total"
+          }
+        ]
+      },
+      "formula_count": 4,
+      "formulas": [
+        {
+          "sheet": "Transactions",
+          "cell": "G2",
+          "formula": "E2*F2",
+          "source": "Transactions!G2"
+        },
+        {
+          "sheet": "Transactions",
+          "cell": "G3",
+          "formula": "E3*F3",
+          "source": "Transactions!G3"
+        },
+        {
+          "sheet": "Transactions",
+          "cell": "G4",
+          "formula": "E4*F4",
+          "source": "Transactions!G4"
+        },
+        {
+          "sheet": "Transactions",
+          "cell": "G5",
+          "formula": "E5*F5",
+          "source": "Transactions!G5"
+        }
+      ],
+      "validations": [
+        {
+          "type": "list",
+          "allowBlank": "0",
+          "sqref": "D2:D100",
+          "formula": "\"IN,OUT\""
+        }
+      ],
+      "merged_cell_count": 0,
+      "warnings": []
+    },
+    {
+      "name": "Summary",
+      "visibility": "visible",
+      "dimensions": "A1:H4",
+      "row_count": 4,
+      "candidate_table": {
+        "header_row": 1,
+        "columns": [
+          {
+            "cell": "A1",
+            "value": "SKU"
+          },
+          {
+            "cell": "B1",
+            "value": "Opening Stock"
+          },
+          {
+            "cell": "C1",
+            "value": "Stock In"
+          },
+          {
+            "cell": "D1",
+            "value": "Stock Out"
+          },
+          {
+            "cell": "E1",
+            "value": "Stock Balance"
+          },
+          {
+            "cell": "F1",
+            "value": "Reorder Level"
+          },
+          {
+            "cell": "G1",
+            "value": "Low Stock?"
+          },
+          {
+            "cell": "H1",
+            "value": "Average Unit Price"
+          }
+        ]
+      },
+      "formula_count": 15,
+      "formulas": [
+        {
+          "sheet": "Summary",
+          "cell": "C2",
+          "formula": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)",
+          "source": "Summary!C2"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "D2",
+          "formula": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)-20",
+          "source": "Summary!D2"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "E2",
+          "formula": "B2+C2-D2",
+          "source": "Summary!E2"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "G2",
+          "formula": "IF(E2<=F2,\"YES\",\"NO\")",
+          "source": "Summary!G2"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "H2",
+          "formula": "AVERAGE(Transactions!F2:F3)",
+          "source": "Summary!H2"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "C3",
+          "formula": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)",
+          "source": "Summary!C3"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "D3",
+          "formula": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)",
+          "source": "Summary!D3"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "E3",
+          "formula": "B3+C3-D3",
+          "source": "Summary!E3"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "G3",
+          "formula": "IF(E3<=F3,\"YES\",\"NO\")",
+          "source": "Summary!G3"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "H3",
+          "formula": "AVERAGE(Transactions!F4:F4)",
+          "source": "Summary!H3"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "C4",
+          "formula": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)",
+          "source": "Summary!C4"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "D4",
+          "formula": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)",
+          "source": "Summary!D4"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "E4",
+          "formula": "B4+C4-D4",
+          "source": "Summary!E4"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "G4",
+          "formula": "IF(E4<=F4,\"YES\",\"NO\")",
+          "source": "Summary!G4"
+        },
+        {
+          "sheet": "Summary",
+          "cell": "H4",
+          "formula": "ROUND(AVERAGE(Transactions!F5:F5),2)",
+          "source": "Summary!H4"
+        }
+      ],
+      "validations": [],
+      "merged_cell_count": 0,
+      "warnings": [
+        {
+          "type": "unsupported_formula",
+          "source": "Summary!H4",
+          "detail": "ROUND"
+        }
+      ]
+    }
+  ],
+  "workbook_warnings": [],
+  "feature_summary": {
+    "total_formulas": 19,
+    "total_validations": 1,
+    "total_warnings": 1,
+    "has_hidden_sheets": false,
+    "has_external_links": false,
+    "has_macros": false
+  }
+}

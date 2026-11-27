@@ -1,0 +1,1381 @@
+{
+  "schema_version": "1.0.0",
+  "workbook": {
+    "id": "wb_inventory_demo",
+    "filename": "inventory-demo.xlsx",
+    "file_hash": "87523ff4e41f4893edcd9aa2729cb73920c9aa1ab7ae768b0a9baba3e030899e",
+    "byte_size": 8096,
+    "sheets": [
+      {
+        "name": "Products",
+        "visibility": "visible",
+        "dimensions": "A1:F4",
+        "tables": [
+          {
+            "id": "Products!table1",
+            "source_range": "A1:F4",
+            "header_row": 1,
+            "columns": [
+              {
+                "name": "SKU",
+                "source_cell": "A1",
+                "inferred_type": "identifier",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Product Name",
+                "source_cell": "B1",
+                "inferred_type": "string",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Category",
+                "source_cell": "C1",
+                "inferred_type": "string",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Unit Price",
+                "source_cell": "D1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Reorder Level",
+                "source_cell": "E1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Opening Stock",
+                "source_cell": "F1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              }
+            ],
+            "row_count": 3
+          }
+        ],
+        "merged_cell_count": 0
+      },
+      {
+        "name": "Transactions",
+        "visibility": "visible",
+        "dimensions": "A1:G5",
+        "tables": [
+          {
+            "id": "Transactions!table1",
+            "source_range": "A1:G5",
+            "header_row": 1,
+            "columns": [
+              {
+                "name": "Transaction ID",
+                "source_cell": "A1",
+                "inferred_type": "identifier",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Date",
+                "source_cell": "B1",
+                "inferred_type": "date",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "SKU",
+                "source_cell": "C1",
+                "inferred_type": "identifier",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Type",
+                "source_cell": "D1",
+                "inferred_type": "string",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Quantity",
+                "source_cell": "E1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Unit Price",
+                "source_cell": "F1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Line Total",
+                "source_cell": "G1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              }
+            ],
+            "row_count": 4
+          }
+        ],
+        "merged_cell_count": 0
+      },
+      {
+        "name": "Summary",
+        "visibility": "visible",
+        "dimensions": "A1:H4",
+        "tables": [
+          {
+            "id": "Summary!table1",
+            "source_range": "A1:H4",
+            "header_row": 1,
+            "columns": [
+              {
+                "name": "SKU",
+                "source_cell": "A1",
+                "inferred_type": "identifier",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Opening Stock",
+                "source_cell": "B1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Stock In",
+                "source_cell": "C1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Stock Out",
+                "source_cell": "D1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Stock Balance",
+                "source_cell": "E1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Reorder Level",
+                "source_cell": "F1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Low Stock?",
+                "source_cell": "G1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              },
+              {
+                "name": "Average Unit Price",
+                "source_cell": "H1",
+                "inferred_type": "number",
+                "nullable": true,
+                "unique": false
+              }
+            ],
+            "row_count": 3
+          }
+        ],
+        "merged_cell_count": 0
+      }
+    ]
+  },
+  "formulas": [
+    {
+      "id": "Transactions!G2",
+      "sheet": "Transactions",
+      "cell": "G2",
+      "formula": "E2*F2",
+      "expression": {
+        "type": "formula",
+        "source": "E2*F2"
+      },
+      "references": [
+        {
+          "reference": "E2",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": null
+        },
+        {
+          "reference": "F2",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F2"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Transactions!G3",
+      "sheet": "Transactions",
+      "cell": "G3",
+      "formula": "E3*F3",
+      "expression": {
+        "type": "formula",
+        "source": "E3*F3"
+      },
+      "references": [
+        {
+          "reference": "E3",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E3"
+          },
+          "end": null
+        },
+        {
+          "reference": "F3",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F3"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Transactions!G4",
+      "sheet": "Transactions",
+      "cell": "G4",
+      "formula": "E4*F4",
+      "expression": {
+        "type": "formula",
+        "source": "E4*F4"
+      },
+      "references": [
+        {
+          "reference": "E4",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E4"
+          },
+          "end": null
+        },
+        {
+          "reference": "F4",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F4"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Transactions!G5",
+      "sheet": "Transactions",
+      "cell": "G5",
+      "formula": "E5*F5",
+      "expression": {
+        "type": "formula",
+        "source": "E5*F5"
+      },
+      "references": [
+        {
+          "reference": "E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E5"
+          },
+          "end": null
+        },
+        {
+          "reference": "F5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F5"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!C2",
+      "sheet": "Summary",
+      "cell": "C2",
+      "formula": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A2"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!D2",
+      "sheet": "Summary",
+      "cell": "D2",
+      "formula": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)-20",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A2,Transactions!E2:E5)-20"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A2"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!E2",
+      "sheet": "Summary",
+      "cell": "E2",
+      "formula": "B2+C2-D2",
+      "expression": {
+        "type": "formula",
+        "source": "B2+C2-D2"
+      },
+      "references": [
+        {
+          "reference": "B2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "B2"
+          },
+          "end": null
+        },
+        {
+          "reference": "C2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "C2"
+          },
+          "end": null
+        },
+        {
+          "reference": "D2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "D2"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!G2",
+      "sheet": "Summary",
+      "cell": "G2",
+      "formula": "IF(E2<=F2,\"YES\",\"NO\")",
+      "expression": {
+        "type": "formula",
+        "source": "IF(E2<=F2,\"YES\",\"NO\")"
+      },
+      "references": [
+        {
+          "reference": "E2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "E2"
+          },
+          "end": null
+        },
+        {
+          "reference": "F2",
+          "start": {
+            "sheet": "Summary",
+            "cell": "F2"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!H2",
+      "sheet": "Summary",
+      "cell": "H2",
+      "formula": "AVERAGE(Transactions!F2:F3)",
+      "expression": {
+        "type": "formula",
+        "source": "AVERAGE(Transactions!F2:F3)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!F2:F3",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "F3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!C3",
+      "sheet": "Summary",
+      "cell": "C3",
+      "formula": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A3"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!D3",
+      "sheet": "Summary",
+      "cell": "D3",
+      "formula": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A3,Transactions!E2:E5)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A3"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!E3",
+      "sheet": "Summary",
+      "cell": "E3",
+      "formula": "B3+C3-D3",
+      "expression": {
+        "type": "formula",
+        "source": "B3+C3-D3"
+      },
+      "references": [
+        {
+          "reference": "B3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "B3"
+          },
+          "end": null
+        },
+        {
+          "reference": "C3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "C3"
+          },
+          "end": null
+        },
+        {
+          "reference": "D3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "D3"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!G3",
+      "sheet": "Summary",
+      "cell": "G3",
+      "formula": "IF(E3<=F3,\"YES\",\"NO\")",
+      "expression": {
+        "type": "formula",
+        "source": "IF(E3<=F3,\"YES\",\"NO\")"
+      },
+      "references": [
+        {
+          "reference": "E3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "E3"
+          },
+          "end": null
+        },
+        {
+          "reference": "F3",
+          "start": {
+            "sheet": "Summary",
+            "cell": "F3"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!H3",
+      "sheet": "Summary",
+      "cell": "H3",
+      "formula": "AVERAGE(Transactions!F4:F4)",
+      "expression": {
+        "type": "formula",
+        "source": "AVERAGE(Transactions!F4:F4)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!F4:F4",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F4"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "F4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!C4",
+      "sheet": "Summary",
+      "cell": "C4",
+      "formula": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A4"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!D4",
+      "sheet": "Summary",
+      "cell": "D4",
+      "formula": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)",
+      "expression": {
+        "type": "formula",
+        "source": "SUMIF(Transactions!C2:C5,A4,Transactions!E2:E5)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!C2:C5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "C2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "C5"
+          }
+        },
+        {
+          "reference": "A4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "A4"
+          },
+          "end": null
+        },
+        {
+          "reference": "Transactions!E2:E5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "E2"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "E5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Summary!E4",
+      "sheet": "Summary",
+      "cell": "E4",
+      "formula": "B4+C4-D4",
+      "expression": {
+        "type": "formula",
+        "source": "B4+C4-D4"
+      },
+      "references": [
+        {
+          "reference": "B4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "B4"
+          },
+          "end": null
+        },
+        {
+          "reference": "C4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "C4"
+          },
+          "end": null
+        },
+        {
+          "reference": "D4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "D4"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!G4",
+      "sheet": "Summary",
+      "cell": "G4",
+      "formula": "IF(E4<=F4,\"YES\",\"NO\")",
+      "expression": {
+        "type": "formula",
+        "source": "IF(E4<=F4,\"YES\",\"NO\")"
+      },
+      "references": [
+        {
+          "reference": "E4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "E4"
+          },
+          "end": null
+        },
+        {
+          "reference": "F4",
+          "start": {
+            "sheet": "Summary",
+            "cell": "F4"
+          },
+          "end": null
+        }
+      ]
+    },
+    {
+      "id": "Summary!H4",
+      "sheet": "Summary",
+      "cell": "H4",
+      "formula": "ROUND(AVERAGE(Transactions!F5:F5),2)",
+      "expression": {
+        "type": "formula",
+        "source": "ROUND(AVERAGE(Transactions!F5:F5),2)"
+      },
+      "references": [
+        {
+          "reference": "Transactions!F5:F5",
+          "start": {
+            "sheet": "Transactions",
+            "cell": "F5"
+          },
+          "end": {
+            "sheet": "Summary",
+            "cell": "F5"
+          }
+        }
+      ]
+    }
+  ],
+  "dependency_edges": [
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "E2"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F2"
+      },
+      "reference": "F2"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E3"
+      },
+      "reference": "E3"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F3"
+      },
+      "reference": "F3"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E4"
+      },
+      "reference": "E4"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F4"
+      },
+      "reference": "F4"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G5"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E5"
+      },
+      "reference": "E5"
+    },
+    {
+      "source": {
+        "sheet": "Transactions",
+        "cell": "G5"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F5"
+      },
+      "reference": "F5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A2"
+      },
+      "reference": "A2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A2"
+      },
+      "reference": "A2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "B2"
+      },
+      "reference": "B2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "C2"
+      },
+      "reference": "C2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "D2"
+      },
+      "reference": "D2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "E2"
+      },
+      "reference": "E2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G2"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "F2"
+      },
+      "reference": "F2"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "H2"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F2"
+      },
+      "reference": "Transactions!F2:F3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A3"
+      },
+      "reference": "A3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A3"
+      },
+      "reference": "A3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "B3"
+      },
+      "reference": "B3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "C3"
+      },
+      "reference": "C3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "D3"
+      },
+      "reference": "D3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "E3"
+      },
+      "reference": "E3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G3"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "F3"
+      },
+      "reference": "F3"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "H3"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F4"
+      },
+      "reference": "Transactions!F4:F4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A4"
+      },
+      "reference": "A4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "C4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "C2"
+      },
+      "reference": "Transactions!C2:C5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "A4"
+      },
+      "reference": "A4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "D4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "E2"
+      },
+      "reference": "Transactions!E2:E5"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "B4"
+      },
+      "reference": "B4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "C4"
+      },
+      "reference": "C4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "E4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "D4"
+      },
+      "reference": "D4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "E4"
+      },
+      "reference": "E4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "G4"
+      },
+      "target": {
+        "sheet": "Summary",
+        "cell": "F4"
+      },
+      "reference": "F4"
+    },
+    {
+      "source": {
+        "sheet": "Summary",
+        "cell": "H4"
+      },
+      "target": {
+        "sheet": "Transactions",
+        "cell": "F5"
+      },
+      "reference": "Transactions!F5:F5"
+    }
+  ],
+  "validation_rules": [
+    {
+      "id": "Transactions!validation1",
+      "sheet": "Transactions",
+      "range": "D2:D100",
+      "type": "list",
+      "formula": "\"IN,OUT\""
+    }
+  ],
+  "candidate_entities": [
+    {
+      "id": "entity_products",
+      "name": "Products",
+      "source_table": "Products!table1",
+      "evidence": [
+        {
+          "type": "candidate_table",
+          "source": "Products!A1:F4"
+        }
+      ]
+    },
+    {
+      "id": "entity_transactions",
+      "name": "Transactions",
+      "source_table": "Transactions!table1",
+      "evidence": [
+        {
+          "type": "candidate_table",
+          "source": "Transactions!A1:G5"
+        }
+      ]
+    },
+    {
+      "id": "entity_summary",
+      "name": "Summary",
+      "source_table": "Summary!table1",
+      "evidence": [
+        {
+          "type": "candidate_table",
+          "source": "Summary!A1:H4"
+        }
+      ]
+    }
+  ],
+  "candidate_relationships": [],
+  "unsupported_features": [
+    {
+      "id": "Summary:unsupported_formula:1",
+      "feature": "unsupported_formula",
+      "severity": "medium",
+      "source": "Summary!H4",
+      "detail": "ROUND"
+    }
+  ],
+  "inspection_summary": {
+    "total_formulas": 19,
+    "total_validations": 1,
+    "total_warnings": 1,
+    "has_hidden_sheets": false,
+    "has_external_links": false,
+    "has_macros": false
+  }
+}

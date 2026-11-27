@@ -4,7 +4,7 @@ Possessed Spreadsheet modernizes a focused inventory and sales workbook into a r
 
 ## Current status
 
-Task 3 establishes the repository scaffold and local commands. Workbook upload and processing are intentionally not implemented yet.
+Task 6 adds the versioned canonical workbook IR and a JSON IR artifact. Schema profiling and AI interpretation are intentionally not implemented yet.
 
 ## Prerequisites
 
@@ -48,6 +48,9 @@ scripts/                  Local generation and repository checks
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the local web scaffold |
+| `npm run api:dev` | Start the local upload API |
+| `npm run inspect:demo` | Generate the demo workbook inspection artifact |
+| `npm run ir:demo` | Generate the demo canonical workbook IR artifact |
 | `npm run format:check` | Check repository setup files exist |
 | `npm run lint` | Check JavaScript syntax and scaffold files |
 | `npm test` | Validate required project paths and scripts |

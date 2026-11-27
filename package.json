@@ -6,10 +6,13 @@
   "type": "module",
   "scripts": {
     "dev": "node apps/web/server.mjs",
+    "api:dev": "node services/api/upload_server.mjs",
+    "inspect:demo": "node scripts/create_inspection_artifact.mjs",
+    "ir:demo": "node scripts/create_ir_artifact.mjs",
     "start": "node apps/web/server.mjs",
     "format:check": "node scripts/check_format.mjs",
     "lint": "node scripts/lint_setup.mjs",
-    "test": "node scripts/test_setup.mjs",
+    "test": "node scripts/test_setup.mjs && node scripts/test_upload_service.mjs && node scripts/test_workbook_inspector.mjs && node scripts/test_workbook_ir.mjs",
     "check": "npm run format:check && npm run lint && npm test"
   },
   "engines": {

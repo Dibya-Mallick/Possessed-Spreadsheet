@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { inspectWorkbook } from '../services/api/workbook_inspector.mjs';
+import { WORKBOOK_IR_SCHEMA_VERSION, createWorkbookIR, validateWorkbookIR } from '../packages/workbook-ir/index.mjs';
+
+const workbook = await fs.readFile('fixtures/inventory-demo.xlsx');
+const inspection = JSON.parse(await fs.readFile('fixtures/inspection/inventory-demo-inspection.json', 'utf8'));
+const ir = createWorkbookIR(inspection, workbook, { workbookId: 'wb_inventory_demo' });
+assert.equal(ir.schema_version, WORKBOOK_IR_SCHEMA_VERSION);
+assert.equal(ir.workbook.id, 'wb_inventory_demo');
+assert.equal(ir.workbook.sheets.length, 3);
+assert.ok(ir.workbook.sheets.every((sheet) => Array.isArray(sheet.tables)));
+assert.ok(ir.formulas.length >= 19);
+assert.ok(ir.dependency_edges.some((edge) => edge.target.sheet === 'Transactions'));
+assert.ok(ir.validation_rules.some((rule) => rule.range === 'D2:D100'));
+assert.ok(ir.candidate_entities.some((entity) => entity.name === 'Products'));
+assert.ok(ir.unsupported_features.some((feature) => feature.detail === 'ROUND'));
+assert.equal(validateWorkbookIR(JSON.parse(JSON.stringify(ir))), true);
+await fs.writeFile('fixtures/ir/test-roundtrip.json', JSON.stringify(ir));
+const roundTrip = JSON.parse(await fs.readFile('fixtures/ir/test-roundtrip.json', 'utf8'));
+assert.equal(roundTrip.workbook.file_hash, ir.workbook.file_hash);
+await fs.unlink('fixtures/ir/test-roundtrip.json');
+const freshInspection = inspectWorkbook(workbook, { filename: 'inventory-demo.xlsx' });
+assert.equal(freshInspection.sheet_count, ir.workbook.sheets.length);
+console.log('Workbook IR tests passed: versioning, typed collections, conversion, validation, and serialization round-trip.');
